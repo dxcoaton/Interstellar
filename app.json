@@ -1,8 +1,8 @@
 {
-  "name": "edu",
-  "description": "?",
-  "repository": "https://github.com/interstellarnetwork/interstellar",
+  "name": "theria",
+  "description": "Theria - a fast, customizable web proxy and productivity start page",
+  "repository": "https://github.com/UseInterstellar/theria",
   "logo": "https://avatars.githubusercontent.com/u/103917385",
-  "keywords": ["school", "math"],
+  "keywords": ["startpage", "proxy", "themes"],
   "image": "heroku/nodejs"
 }

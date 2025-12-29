@@ -13,7 +13,7 @@ try {
 document.addEventListener("DOMContentLoaded", () => {
   // Blocked Hostnames Check
   /* const blockedHostnames = [
-    "gointerstellar.app",
+    "gotheria.app",
     "computers-science.com",
     "roundrockisd.online",
     "algebraxyz.info",

@@ -40,6 +40,7 @@
               </label>
             </div>
             <button onclick="AB()" class="key-button">Open Popup</button>
+            <p class="muted">If popups are blocked, you'll be offered a fallback link.</p>
           </div>
         </div>
         <div class="settings-card">
@@ -69,7 +70,7 @@
         <div class="settings-card">
 <h3>&#84;&#97;&#98;&#32;&#67;&#108;&#111;&#97;&#107;&#101;&#114;</h3>
           <p>Change the title and icon of the page.</p>
-          <select id="dropdown" onchange="handleDropdownChange(this)">
+          <select id="cloak-dropdown" onchange="handleDropdownChange(this)">
             <option value="Classroom">Default</option>
             <option value="Clever">Clever</option>
             <option value="Canvas">Canvas</option>
@@ -219,49 +220,97 @@
             site.
           </p>
           <label class="switch">
-            <input type="checkbox" class="slider-checkbox" id="2" />
+            <input type="checkbox" class="slider-checkbox" id="particles-switch" aria-label="Particles toggle" />
             <span class="slider-round"></span>
           </label>
         </div>
         <div class="settings-card">
           <h3>Themes!</h3>
           <p>Pick from a variety of themes to customize your experience.</p>
-          <select
-            placeholder="Solid Color Themes"
-            id="dropdown"
-            class="td"
-            onchange="themeChange(this)"
-          >
-            <option disabled selected>Solid Color Themes</option>
-            <option value="d">Default</option>
-            <option value="Inverted">Inverted</option>
-            <option value="sky">Sky</option>
-            <option disabled selected>Catppuccin Themes</option>
-            <option value="catppuccinMocha">Mocha</option>
-            <option value="catppuccinMacchiato">Macchiato</option>
-            <option value="catppuccinFrappe">Frappe</option>
-            <option value="catppuccinLatte">Latte</option>
-            <option disabled selected>Custom Themes</option>
-          </select>
+          <div class="theme-row">
+            <select
+              placeholder="Solid Color Themes"
+              id="theme-select"
+              class="td"
+              onchange="themeChange(this)"
+            >
+              <option disabled selected>Solid Color Themes</option>
+              <option value="d">Default</option>
+              <option value="Inverted">Inverted</option>
+              <option value="sky">Sky</option>
+              <option disabled selected>Catppuccin Themes</option>
+              <option value="catppuccinMocha">Mocha</option>
+              <option value="catppuccinMacchiato">Macchiato</option>
+              <option value="catppuccinFrappe">Frappe</option>
+              <option value="catppuccinLatte">Latte</option>
+              <option disabled selected>Custom Themes</option>
+            </select>
+            <button id="preview-theme" class="key-button" onclick="previewTheme()">Preview</button>
+          </div>
+        </div>
+        <div class="settings-card" id="theme-marketplace-card">
+          <h3>Theme Marketplace</h3>
+          <p>Import, export and manage custom themes. Supported formats: <code>.json</code> (name + css) and <code>.css</code> (provide name on import).</p>
+          <div>
+            <input type="file" id="theme-import-file" accept=".json,.css" />
+            <button class="key-button" id="import-theme-btn">Import</button>
+            <button class="key-button" id="export-current-theme-btn">Export Current</button>
+            <button class="key-button" id="export-default-theme-btn">Export Default</button>
+          </div>
+          <div class="marketplace-list" id="theme-marketplace-list" aria-live="polite"></div>
+        </div>
+        <div class="settings-card" id="particles-editor-card">
+          <h3>Particles Editor</h3>
+          <p>Customize particle appearance and save presets for quick reuse.</p>
+          <div class="particles-control">
+            <label>Number: <input type="range" id="particles-number" min="0" max="500" value="200" /></label>
+            <label>Size: <input type="range" id="particles-size" min="1" max="20" value="3" /></label>
+            <label>Speed: <input type="range" id="particles-speed" min="0" max="10" value="2" /></label>
+            <label>Color: <input type="color" id="particles-color" value="#ffffff" /></label>
+          </div>
+          <div class="theme-row">
+            <button class="key-button" id="particles-preview-btn">Preview</button>
+            <button class="key-button" id="particles-save-preset">Save Preset</button>
+            <select id="particles-presets-select" class="td"><option selected disabled>Presets</option></select>
+            <button class="key-button" id="particles-apply-preset">Apply</button>
+          </div>
+          <div id="particles-preview" class="particles-preview"></div>
         </div>
         <div class="settings-card">
           <h3>Information</h3>
-          <p>Version: v5.2.6</p>
-          <p id="last-updated">Last Updated: October 2nd, 2024</p>
+          <p>Version: v6.0.0</p>
+          <p id="last-updated">Last Updated: December 29th, 2025</p>
+          <p>Credits: dx and the Theria Team (major revamp)</p>
+          <details id="changelog" style="margin-top:0.75rem">
+            <summary>Update Log</summary>
+            <ul>
+              <li><strong>v6.0.0</strong> — Full revamp: rebrand to Theria, theme marketplace, particles editor, UX & tooling overhaul.</li>
+            </ul>
+          </details>
           <p>
             Questions? Join our
-            <a href="https://discord.gg/interstellar">Discord community</a>,
+            <a href="https://discord.gg/theria">Discord community</a>,
             email us at
-            <a href="mailto:hello@gointerstellar.app"
-              >hello@gointerstellar.app</a
-            >, or
-            <a href="https://docs.gointerstellar.app/faq">check our FAQ</a>!
+            <a href="mailto:hello@theria.app">hello@theria.app</a>, or
+            <a href="https://docs.theria.app/faq">check our FAQ</a>!
           </p>
         </div>
       </div>
     </div>
     <script src="/assets/js/mv.js?v=003"></script>
+    <script src="https://cdn.jsdelivr.net/particles.js/2.0.0/particles.min.js"></script>
     <script src="/assets/js/settings.js?v=011"></script>
+    <script>
+      // Wire up preview button label to stored theme
+      document.addEventListener('DOMContentLoaded', () => {
+        const themeSelect = document.getElementById('theme-select');
+        const previewBtn = document.getElementById('preview-theme');
+        if (themeSelect && previewBtn) {
+          previewBtn.title = 'Preview the selected theme without reloading';
+          if (localStorage.getItem('theme')) themeSelect.value = localStorage.getItem('theme');
+        }
+      });
+    </script>
     <!-- DO NOT REMOVE-->
     <script
       async

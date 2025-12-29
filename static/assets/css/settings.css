@@ -228,3 +228,11 @@ select {
    margin-top: 13px;
    margin-left: 20px;
 }
+
+/* Theme Marketplace & Particles Editor styles */
+.theme-row { display:flex; gap:8px; align-items:center; }
+.marketplace-list { margin-top:10px; max-height:200px; overflow:auto; border:1px dashed var(--background-input); padding:8px; border-radius:6px; background:transparent; }
+.marketplace-item { display:flex; justify-content:space-between; gap:8px; align-items:center; padding:6px; border-bottom:1px solid rgba(255,255,255,0.03); }
+.particles-preview { height:150px; border-radius:8px; overflow:hidden; background:linear-gradient(180deg, rgba(255,255,255,0.02), transparent); margin-top:8px; }
+.particles-control { display:flex; gap:8px; align-items:center; margin-top:8px; }
+.particles-control label { font-size: 14px; color: var(--text-primary); }
